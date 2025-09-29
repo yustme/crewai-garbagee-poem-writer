@@ -18,8 +18,10 @@ def run():
     Run the crew.
     """
     
+    current_date = datetime.now().strftime("%d.%m.%Y")
+    inputs = {"current_date": current_date}
     try:
-        Trash().crew().kickoff()
+        Trash().crew().kickoff(inputs=inputs)
     except Exception as e:
         raise Exception(f"An error occurred while running the crew: {e}")
 
@@ -28,10 +30,8 @@ def train():
     """
     Train the crew for a given number of iterations.
     """
-    inputs = {
-        "topic": "AI LLMs",
-        'current_year': str(datetime.now().year)
-    }
+    current_date = datetime.now().strftime("%d.%m.%Y")
+    inputs = {"current_date": current_date}
     try:
         Trash().crew().train(n_iterations=int(sys.argv[1]), filename=sys.argv[2], inputs=inputs)
 

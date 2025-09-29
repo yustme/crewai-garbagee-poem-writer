@@ -4,6 +4,7 @@ calendar_task:
     Najdi kalednář se jménem "Odpady" a k němu najdi nejbližší nadcházejicí údálost.
     Jméno události je ve českém jazyce a značí typ odpadu, který bude sbíraný.
     Vždy se ujisti, že události, kterou si našel je maximálně 14 dní v budoucnosti a nikdy není v minulosti.
+    Pro srovnání použij aktuální datum, který je {current_date}.
   expected_output: >
     {
     "garbage_type": "Jedno slovo s typem odpadu, který bude sběrný.",
@@ -16,12 +17,11 @@ poem_task:
     Vytvoř povídku o sběru odpadů. Použij informace z kalendáře "Odpady".
     Povídka musí být v českém jazyce a velmi krátká.
     Ujisti se, že povídka je v českém jazyce a není prázdná.
-    Vyber si náhodné téma povídky ze seznamu: "zvířátka", "přátelé", "les", "dovolená", "lyžování", "hory", "elektřina"
+    
     Nejdůležitější je, aby povídka byla vtipná a dávala smysl.
+    Vždy do povídky umísti měkoho z nasledujících jmen: "Lukáš", "Bára", "Vojta", "Šárka", "Béda (dítě)", "Jindra (dítě)", "Bublin (kocour)", "Koblížek (kocour)", "Mia (kočka)"
   expected_output: >
-    "Povídka o sběru odpadů"
-    Popelnice: "Název události" ( musí být vždy jedno z "plast" nebo "papír" "komunál")
-    Datum: "Date of the garbage collection in format DD.MM.YYYY"
+    Povídka o sběru odpadů
   agent: poem_writer
 
 poem_corrector_task:
@@ -35,5 +35,9 @@ poem_corrector_task:
     Pokud některé z pravidel není splněno, vráť "Přepiš povídku".
     Also make sure that Popelnice is always one of "plast" or "papír" "komunál" and date is provided as well.
   expected_output: >
-    "Povídka o sběru odpadů"
+    {
+      "story": "Povídka o sběru odpadů",
+      "date": "Datum sběru odpadů v formatu DD.MM.YYYY"
+      "popelnice": "Typ odpadu, který bude sběrný"
+    }
   agent: poem_corrector
