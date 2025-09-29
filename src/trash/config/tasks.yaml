@@ -1,0 +1,36 @@
+calendar_task:
+  description: >
+    Máš přístup k více google kalendářům. Tvůj cíl je najít ten, který obsahuje informace o sběru odpadů volaném "Odpady". 
+    Vyhledej následující událost sběru odpadů. Název události je v českém jazyce. Název události obsahuje typ odpadu, který bude sběrný.
+    Vždy vrať následující událost a nehledej do minulosti. Použij aktuální datum k nalezení následující události.
+  expected_output: >
+    {
+    "garbage_type": "Jedno slovo s typem odpadu, který bude sběrný.",
+    "garbage_date": "Datum sběru odpadů v formatu DD.MM.YYYY"
+    }
+  agent: calendar_expert
+
+poem_task:
+  description: >
+    Vytvoř basničku o sběru odpadů. Použij informace z kalendáře "Odpady".
+    Basnička musí být v českém jazyce a velmi krátká.
+    Ujisti se, že basnička je v českém jazyce a není prázdná.
+  expected_output: >
+    "Basnička o sběru odpadů"
+    Popelnice: "Název události" ( musí být vždy jedno z "plast" nebo "papír" "komunál")
+    Datum: "Date of the garbage collection in format DD.MM.YYYY"
+  agent: poem_writer
+
+poem_corrector_task:
+  description: >
+    Ujisti se, že basnička má následující pravidla:
+     - je v českém jazyce
+     - není prázdná
+     - je zábavná
+     - dává smysl v českém jazyce
+     - je max 2 veršů dlouhá
+    Pokud některé z pravidel není splněno, vráť "Přepiš basničku".
+    Also make sure that Popelnice is always one of "plast" or "papír" "komunál" and date is provided as well.
+  expected_output: >
+    "Poem about the garbage collection"
+  agent: poem_corrector
