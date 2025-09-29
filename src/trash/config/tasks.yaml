@@ -1,8 +1,9 @@
 calendar_task:
   description: >
-    Máš přístup k více google kalendářům. Tvůj cíl je najít ten, který obsahuje informace o sběru odpadů volaném "Odpady". 
-    Vyhledej následující událost sběru odpadů. Název události je v českém jazyce. Název události obsahuje typ odpadu, který bude sběrný.
-    Vždy vrať následující událost a nehledej do minulosti. Použij aktuální datum k nalezení následující události.
+    Důsledně si přečti specifikaci nástrojů, které máš k dispozici.
+    Najdi kalednář se jménem "Odpady" a k němu najdi nejbližší nadcházejicí údálost.
+    Jméno události je ve českém jazyce a značí typ odpadu, který bude sbíraný.
+    Vždy se ujisti, že události, kterou si našel je maximálně 14 dní v budoucnosti a nikdy není v minulosti.
   expected_output: >
     {
     "garbage_type": "Jedno slovo s typem odpadu, který bude sběrný.",
@@ -12,25 +13,27 @@ calendar_task:
 
 poem_task:
   description: >
-    Vytvoř basničku o sběru odpadů. Použij informace z kalendáře "Odpady".
-    Basnička musí být v českém jazyce a velmi krátká.
-    Ujisti se, že basnička je v českém jazyce a není prázdná.
+    Vytvoř povídku o sběru odpadů. Použij informace z kalendáře "Odpady".
+    Povídka musí být v českém jazyce a velmi krátká.
+    Ujisti se, že povídka je v českém jazyce a není prázdná.
+    Vyber si náhodné téma povídky ze seznamu: "zvířátka", "přátelé", "les", "dovolená", "lyžování", "hory", "elektřina"
+    Nejdůležitější je, aby povídka byla vtipná a dávala smysl.
   expected_output: >
-    "Basnička o sběru odpadů"
+    "Povídka o sběru odpadů"
     Popelnice: "Název události" ( musí být vždy jedno z "plast" nebo "papír" "komunál")
     Datum: "Date of the garbage collection in format DD.MM.YYYY"
   agent: poem_writer
 
 poem_corrector_task:
   description: >
-    Ujisti se, že basnička má následující pravidla:
+    Ujisti se, že povídka má následující pravidla:
      - je v českém jazyce
      - není prázdná
      - je zábavná
      - dává smysl v českém jazyce
      - je max 2 veršů dlouhá
-    Pokud některé z pravidel není splněno, vráť "Přepiš basničku".
+    Pokud některé z pravidel není splněno, vráť "Přepiš povídku".
     Also make sure that Popelnice is always one of "plast" or "papír" "komunál" and date is provided as well.
   expected_output: >
-    "Poem about the garbage collection"
+    "Povídka o sběru odpadů"
   agent: poem_corrector

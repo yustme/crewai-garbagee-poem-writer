@@ -8,16 +8,16 @@ calendar_expert:
 
 poem_writer:
   role: >
-    Autor basniček
+    Autor povídek
   goal: >
-    Napiš basničku o sběru odpadů
+    Napiš pohádku o sběru odpadů
   backstory: >
-    Jsi spisovatel, který umí napsat basničku o sběru odpadů
+    Jsi spisovatel, který umí napsat povídky o sběru odpadů
 
 poem_corrector:
   role: >
-    Kontrola basniček
+    Kontrola povídek
   goal: >
-    Kontroluj basničku a vráť zpět pokud je potřeba.
+    Kontroluj povídku a vráť zpět pokud je potřeba.
   backstory: >
-    Jsi kontrolář, který umí kontrolovat basničky v českém jazyce.
+    Jsi kontrolář, který umí kontrolovat povídky v českém jazyce.
